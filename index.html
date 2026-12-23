@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7f1">
+<meta name="description" content="小芽药伴，PICO Space Program 2026 中国区参赛作品。用 84 秒看一次家庭分装核对、打卡和复诊查询。">
+<title>小芽药伴 · 84 秒空间交互实录</title>
+<style>
+:root{color-scheme:light;--ink:#173c32;--muted:#506b61;--accent:#076047;--line:#cfdbd2;--paper:#f7f7f1;--mint:#dfefe3}
+*{box-sizing:border-box}html{font:16px/1.65 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;background:var(--paper);color:var(--ink)}body,h1,h2,h3,p,figure{margin:0}
+body{max-width:1240px;margin:auto;padding:0 clamp(18px,4.6vw,60px)}a{color:var(--accent);text-underline-offset:4px}a:hover{color:#99401a}
+button{font:inherit;color:inherit;cursor:pointer}button,a{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid #b35820;outline-offset:3px}
+header,footer,.head,.bar,.meta,.identity{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:23px 0;border-bottom:1px solid var(--line);font-size:14px}header a{text-decoration:none;font-weight:620;white-space:nowrap}
+.identity{justify-content:start;gap:10px;font-weight:700;letter-spacing:.04em}.identity svg{width:30px;color:#157453}
+.head{margin:clamp(22px,3vw,42px) 0 24px;align-items:end}.tag{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+h1{font-size:clamp(35px,5vw,58px);font-weight:750;letter-spacing:.045em;line-height:1.25;margin:9px 0}
+.intro{color:var(--muted);font-size:clamp(15px,1.45vw,18px);text-wrap:pretty}
+aside{flex-shrink:0;color:var(--accent);font-size:13px;text-align:right;padding-bottom:4px}
+aside strong{display:block;font:600 34px/1.25 ui-monospace,monospace;letter-spacing:-1.5px}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,26.5vw,314px);gap:clamp(16px,2.5vw,34px);align-items:start}
+.screen{position:relative;aspect-ratio:16/9;background:#15372e;border-radius:16px;overflow:hidden;box-shadow:0 7px 20px #0d432711}
+video{display:block;width:100%;height:100%;object-fit:contain;background:#132d25}
+.bar{padding:12px 0;color:var(--muted);font-size:13px;flex-wrap:wrap;gap:6px}.bar a{white-space:nowrap}
+.chapters{padding-top:2px}.meta{padding:0 8px 12px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}.meta h2{font-size:19px;letter-spacing:.04em;color:var(--ink)}
+#chapters{padding-top:6px;display:grid;gap:4px}.jump{width:100%;border:0;display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:14px;background:none;text-align:left;padding:clamp(9px,1.05vw,15px) 12px;border-radius:11px}
+.jump:hover{background:#e7ede5}.jump[aria-current=true]{background:var(--mint);color:var(--accent)}
+.jump time{font:600 14px/1.6 ui-monospace,SFMono-Regular,monospace;color:var(--accent)}
+.jump b{font-size:16px;font-weight:650;display:block;line-height:1.5}.jump small{display:block;color:var(--muted);font-size:13px;line-height:1.5;margin-top:2px}
+#retry{border:1px solid var(--line);border-radius:7px;padding:2px 12px;background:white;font-size:13px}
+.notes{margin-top:clamp(28px,4vw,53px);border-top:1px solid var(--line);padding:28px 0 36px}
+.notes h2{font-size:clamp(23px,2.7vw,32px);letter-spacing:.025em;line-height:1.4;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cards a{display:block}.cards img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#e1ebe4}
+.cards h3{margin:14px 0 5px;font-size:18px;letter-spacing:.02em}
+.cards p{font-size:15px;color:var(--muted);line-height:1.8}
+footer{padding:24px 0 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;flex-wrap:wrap}footer a{white-space:nowrap}
+@media(max-width:890px){.viewer{grid-template-columns:1fr}.meta{padding-left:0}.jump{padding:10px 12px}.jump b,.jump small{display:inline}.jump small{margin-left:14px}.cards{gap:15px}.cards h3{font-size:16px}.cards p{font-size:14px}aside{display:none}}
+@media(max-width:640px){.head{margin:22px 0 18px}header{padding:15px 0}.tag{font-size:12px;letter-spacing:0}.identity{font-size:13px}.identity svg{width:26px}.screen{border-radius:11px}.viewer{gap:10px}.jump small{display:block;margin:2px 0 0}.jump b{font-size:15px}.jump{padding:8px 12px}.meta h2{font-size:17px}.bar{font-size:12px}.cards{grid-template-columns:1fr;gap:24px}.cards img{border-radius:10px}.cards h3{margin-top:10px;font-size:18px}.cards p{font-size:15px}.notes{margin-top:24px}.intro{line-height:1.8}}
+</style>
+</head>
+<body>
+<header>
+  <span class="identity"><svg viewBox="0 0 38 34" aria-hidden="true"><path fill="currentColor" d="M19 27C7 26 2 19 2 8c11-1 18 4 17 19Z"/><path fill="#79a941" d="M21 20C20 9 25 3 36 2c0 11-6 17-15 18Z"/><path d="M19 31Q18 21 28 11" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6"/></svg>小芽药伴</span>
+  <a href="https://github.com/Babaybawangwei/Xiaoya-PICO-Showcase">项目与架构 ↗</a>
+</header>
+<main>
+  <div class="head">
+    <div>
+      <p class="tag">PICO Space Program 2026 中国区开发者大赛参赛作品</p>
+      <h1>小芽药伴</h1>
+      <p class="intro">家属在立体药盒里核对一周的分装，长者在眼前的清单里记下今天。</p>
+    </div>
+    <aside><strong>01:24</strong>PICO OS 6 模拟器实录</aside>
+  </div>
+  <section class="viewer" aria-label="带章节的演示视频">
+    <figure>
+      <div class="screen">
+        <video id="player" controls playsinline preload="metadata" poster="images/overview.svg" aria-label="小芽药伴 84 秒模拟器实录，含中文字幕">请用支持 MP4 的浏览器打开。</video>
+      </div>
+      <figcaption class="bar"><span id="status" role="status">正在加载 84 秒实录…</span><a id="save" hidden download="Xiaoya-PICO-demo.mp4">下载 MP4 ↓</a><button type="button" id="retry" hidden>重新加载</button></figcaption>
+    </figure>
+    <nav class="chapters" aria-label="按章节选择播放位置">
+      <div class="meta"><h2>演示章节</h2><span>点击跳转</span></div>
+      <div id="chapters">
+        <button class="jump" data-at="0" data-key="overview" aria-current="true"><time datetime="PT0S">00:00</time><span><b>三个窗口，各看所需</b><small>把一周拆为 28 个时段</small></span></button>
+        <button class="jump" data-at="18" data-key="trays"><time datetime="PT18S">00:18</time><span><b>哪一格多放了一片？</b><small>打开周四中午，对照左右托盘</small></span></button>
+        <button class="jump" data-at="31" data-key="family"><time datetime="PT31S">00:31</time><span><b>家属查看复诊提醒</b><small>从联机入口切换到复诊记录</small></span></button>
+        <button class="jump" data-at="43" data-key="stock"><time datetime="PT43S">00:43</time><span><b>打卡后还剩几片？</b><small>记录增至 2 次，余量减至 6 片</small></span></button>
+        <button class="jump" data-at="52" data-key="query"><time datetime="PT52S">00:52</time><span><b>听小芽读出复诊时间</b><small>点选问题、听取播报和互动</small></span></button>
+      </div>
+    </nav>
+  </section>
+  <section class="notes">
+    <h2>两边各一颗，也可能放错了</h2>
+    <div class="cards">
+      <article><a href="images/pillbox.svg"><img src="images/pillbox.svg" alt="周一至周日的立体药盒，有三个格子被框出"></a>
+        <h3>从一周找到一格</h3><p>七天，每天四个时段。家属先看高亮的药格，再打开有差异的那一格。表格和立体药盒共用一份草稿。</p></article>
+      <article><a href="images/trays.svg"><img src="images/trays.svg" alt="周六傍晚的左盘放了胶囊，右盘放了片剂"></a>
+        <h3>数量相同，还要核对种类</h3><p>周六傍晚，计划是橙色胶囊，草稿里是绿色片剂。左盘保留计划，右盘可以修改。这个例子与视频中的多放一片不同。</p></article>
+      <article><a href="images/query.svg"><img src="images/query.svg" alt="长者从常用问题中点选下次复诊，小芽播报查询结果"></a>
+        <h3>不方便说话，也能问</h3><p>长者可以点选「下次复诊」，听小芽读出本机记录。麦克风未授权时，快捷问题依然可用。查询不会改变打卡记录。</p></article>
+    </div>
+  </section>
+</main>
+<footer><span>PICO OS 6 模拟器 · RC8.0 · 仅用虚构数据演示交互，不提供诊疗建议。</span><a href="https://spaceprogram-cn.picoxr.com/">查看参赛活动 ↗</a></footer>
+<noscript>请启用 JavaScript 加载实录。下方的交互说明和截图可直接阅读。</noscript>
+<script>
+'use strict';
+const video = document.getElementById('player');
+const statusLine = document.getElementById('status');
+const save = document.getElementById('save');
+const retry = document.getElementById('retry');
+const chapters = [...document.querySelectorAll('.jump')];
+let chosen = chapters.find(item => item.dataset.key === location.hash.slice(1)) || chapters[0];
+let playOnLoad = false;
+let objectUrl;
+const baseline = '84 秒 · PICO OS 6 模拟器 · 内嵌中文字幕';
+function syncChapter(chapter) {
+  for (const item of chapters) {
+    if (item === chapter) item.setAttribute('aria-current', 'true');
+    else item.removeAttribute('aria-current');
+  }
+}
+function jump(chapter, start) {
+  chosen = chapter;
+  syncChapter(chapter);
+  if (video.readyState < 1) {
+    playOnLoad = start;
+    return;
+  }
+  video.currentTime = Number(chapter.dataset.at);
+  if (start) video.play().catch(() => {statusLine.textContent = '已定位到选中章节，请点视频中的播放按钮。';});
+}
+for (const item of chapters) item.addEventListener('click', () => {
+  jump(item, true);
+  if (location.protocol !== 'file:') history.replaceState(null, '', '#' + item.dataset.key);
+  if (video.getBoundingClientRect().top < 0) video.scrollIntoView({block:'center'});
+});
+syncChapter(chosen);
+video.addEventListener('loadedmetadata', () => {
+  statusLine.textContent = baseline;
+  jump(chosen, playOnLoad);
+  playOnLoad = false;
+});
+video.addEventListener('timeupdate', () => {
+  const t = video.currentTime;
+  const selected = chapters.filter(item => Number(item.dataset.at) <= t).pop();
+  if (selected) syncChapter(selected);
+});
+video.addEventListener('playing', () => {statusLine.textContent = baseline;});
+video.addEventListener('error', () => {
+  statusLine.textContent = '当前浏览器无法播放，请下载 MP4 查看。';
+  retry.hidden = false;
+});
+async function loadDemo() {
+  retry.hidden = true;
+  statusLine.textContent = '正在加载 84 秒实录…';
+  try {
+    const response = await fetch('./media/recording.txt');
+    if (!response.ok) throw Error('Media unavailable');
+    const data = atob(await response.text());
+    const bytes = Uint8Array.from(data, c => c.charCodeAt(0));
+    if (bytes.length !== 2570135) throw Error('Unexpected media length');
+    if (window.crypto && window.crypto.subtle) {
+      const digest = await crypto.subtle.digest('SHA-256', bytes);
+      const hex = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('');
+      if (hex !== 'a0fddf9238296e4f9680a39517233eb4f6f9ba7e3f9526279947b5dae2da5399') throw Error('Invalid media');
+    }
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    objectUrl = URL.createObjectURL(new Blob([bytes], {type:'video/mp4'}));
+    video.src = objectUrl;
+    save.href = objectUrl;
+    save.hidden = false;
+  } catch (error) {
+    statusLine.textContent = location.protocol === 'file:' ? '请通过 GitHub Pages 打开演示页。' : '视频未加载完整，请重试。';
+    retry.hidden = false;
+  }
+}
+retry.addEventListener('click',loadDemo);
+loadDemo();
+</script>
+</body>
+</html>
